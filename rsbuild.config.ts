@@ -5,6 +5,8 @@ import { join, normalize } from 'node:path';
 import { defineConfig, loadEnv } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Fixture write middleware — DEV ONLY.
@@ -80,6 +82,16 @@ export default defineConfig(({ envMode }) => {
     const env: Record<string, string | undefined> = { ...fileEnv, ...process.env };
 
     return {
+        tools: {
+  postcss: (opts) => {
+    opts.postcssOptions = (loaderContext: { resourcePath: string }) => ({
+      config: false,
+      plugins: loaderContext.resourcePath.includes('node_modules')
+        ? [autoprefixer()]
+        : [tailwindcss(), autoprefixer()],
+    });
+  },
+},
         plugins: [
             pluginReact(),
             // ─────────────────────────────────────────────────────────────────────
