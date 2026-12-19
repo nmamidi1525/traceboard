@@ -1,0 +1,5 @@
+{
+  "$comment": "Demo fixture. GET is served by static middleware; POST is handled by the fixtureWriteMiddleware in rsbuild.config.ts (dev) and the /api/ location block in docker/nginx.conf (container), both of which return this body. Point src/api/api-catalog.json at a real service and neither path is used.",
+  "status": "accepted",
+  "requestId": "PRQ-8841"
+}

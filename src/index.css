@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './styles/tokens.css';
+
+/* Tailwind's preflight is disabled (see tailwind.config.js) so it cannot fight
+ * the platform-sdk shell base styles. These are the only resets this app needs
+ * on its own. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, p, figure, blockquote, fieldset, legend {
+    margin: 0;
+  }
+
+  fieldset {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* One focus treatment for the whole app. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}

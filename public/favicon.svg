@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Platform logomark: replace with your brand logo -->
+  <rect width="32" height="32" rx="8" fill="#6366F1"/>
+  <path d="M10 22 L10 10 L18 10 C21.314 10 24 12.686 24 16 C24 19.314 21.314 22 18 22 L10 22 Z M14 13 L14 19 L18 19 C19.657 19 21 17.657 21 16 C21 14.343 19.657 13 18 13 L14 13 Z" fill="white"/>
+</svg>

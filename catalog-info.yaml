@@ -1,0 +1,44 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: traceboard
+  # `dump` JSON-encodes the value. Without it a description containing a colon
+  # ("operations: turn-up") produces invalid YAML and catalog:register fails 400.
+  description: "TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed"
+  annotations:
+    github.com/project-slug: nmamidi1525/traceboard
+    backstage.io/techdocs-ref: dir:.
+    sonarqube.org/project-key: traceboard
+    # Platform Registry annotations — consumed by the Global Shell and the
+    # Platform Registry service. This app is a standalone SPA that ALSO
+    # publishes a Module Federation remote entry, so the shell can mount it
+    # in-place instead of linking out to its own hostname.
+    sos-platform/app-kind: "standalone-spa"
+    sos-platform/standalone-url: "https://app.example.com"
+    sos-platform/remote-entry-url: "https://app.example.com/traceboard/remoteEntry.js"
+    sos-platform/mfe-scope: "traceboard"
+    sos-platform/mfe-expose-entry: "Console"
+    sos-platform/host-shell-route: "/traceboard"
+    sos-platform/nav-group-label: "Applications"
+    sos-platform/nav-group-order: "10"
+  tags:
+    - react
+    - spa
+    - rsbuild
+    - typescript
+    - tanstack-query
+    - auth0
+    - pnpm
+    - kubernetes
+    - nginx
+spec:
+  type: website
+  owner: nmamidi1525
+  lifecycle: production
+  system: sos-platform
+  # Standalone: reachable directly at https://app.example.com.
+  # Embedded: the Global Shell discovers this app via the Platform Registry
+  # (GET /apps) and lazy-loads its remoteEntry.js — no shell rebuild needed.
+  dependsOn:
+    - component:platform-registry
+    - component:platform-global-shell

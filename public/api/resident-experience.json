@@ -1,0 +1,12 @@
+{
+  "$comment": "Demo fixture. Resident-facing service adoption across the portfolio.",
+  "adoption": {
+    "fisionTvActive": 1942,
+    "fisionVoiceLines": 1107,
+    "wifiDevicesConnected": 3418,
+    "myCommunityBookings": 612,
+    "streamingSessionsToday": 5074,
+    "portalActiveUsers": 2286
+  },
+  "updatedAt": "2026-08-01T09:00:00Z"
+}

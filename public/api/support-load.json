@@ -1,0 +1,12 @@
+{
+  "$comment": "Demo fixture. 24/7 call centre and field-support load.",
+  "support": {
+    "callsToday": 284,
+    "avgHandleTimeMinutes": 4.2,
+    "firstCallResolutionPercent": 89.4,
+    "escalations": 7,
+    "truckRollsScheduled": 12,
+    "remoteResolutionsToday": 231
+  },
+  "updatedAt": "2026-08-01T09:00:00Z"
+}

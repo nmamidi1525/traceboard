@@ -1,0 +1,25 @@
+{
+  "$schema": "./manifest/schema/app.schema.json",
+  "pages": [
+    {
+      "id": "home",
+      "route": "/",
+      "title": "TraceBoard",
+      "description": "TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed",
+      "iconName": "Home",
+      "layout": {
+        "type": "stack",
+        "regions": {
+          "main": []
+        }
+      }
+    },
+    {
+      "id": "settings",
+      "route": "/settings",
+      "title": "Settings",
+      "iconName": "Settings",
+      "component": "SettingsPage"
+    }
+  ]
+}

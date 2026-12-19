@@ -1,0 +1,82 @@
+{
+  "$comment": "Endpoint registry the ui-composer agent reads. A manifest binding may only reference an id declared here \u2014 ui:verify rejects anything else. Today this file is hand-maintained; the next step is generating it from the platform knowledge hub over MCP, at which point only this file's source changes, not the blocks that consume it.",
+  "endpoints": [
+    {
+      "id": "dashboard-summary",
+      "path": "/api/dashboard-summary.json",
+      "method": "GET",
+      "description": "Aggregate counters for the operations dashboard.",
+      "returns": "object",
+      "fields": [
+        "summary.activeServices",
+        "summary.activeSessions",
+        "summary.openIncidents",
+        "summary.throughputGbps",
+        "summary.uptimePercent",
+        "summary.provisioningQueue"
+      ]
+    },
+    {
+      "id": "service-catalog",
+      "path": "/api/services.json",
+      "method": "GET",
+      "description": "Provisioned services with status and utilisation.",
+      "returns": "array",
+      "select": "services",
+      "fields": [
+        "id",
+        "name",
+        "site",
+        "plan",
+        "status",
+        "subscribers",
+        "throughputMbps"
+      ]
+    },
+    {
+      "id": "provisioning-requests",
+      "path": "/api/provisioning-requests.json",
+      "method": "POST",
+      "description": "Submit a new service provisioning request.",
+      "returns": "object",
+      "accepts": [
+        "siteName",
+        "contactEmail",
+        "plan",
+        "installDate",
+        "notes",
+        "expedite"
+      ]
+    },
+    {
+      "id": "resident-experience",
+      "path": "/api/resident-experience.json",
+      "method": "GET",
+      "description": "Resident-facing service adoption \u2014 Fision TV, Voice, community Wi-Fi and the My Community channel.",
+      "returns": "object",
+      "fields": [
+        "adoption.fisionTvActive",
+        "adoption.fisionVoiceLines",
+        "adoption.wifiDevicesConnected",
+        "adoption.myCommunityBookings",
+        "adoption.streamingSessionsToday",
+        "adoption.portalActiveUsers"
+      ]
+    },
+    {
+      "id": "support-load",
+      "path": "/api/support-load.json",
+      "method": "GET",
+      "description": "Call centre and field-support load for the 24/7 operation.",
+      "returns": "object",
+      "fields": [
+        "support.callsToday",
+        "support.avgHandleTimeMinutes",
+        "support.firstCallResolutionPercent",
+        "support.escalations",
+        "support.truckRollsScheduled",
+        "support.remoteResolutionsToday"
+      ]
+    }
+  ]
+}

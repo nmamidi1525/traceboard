@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "figma-tools": {
+      "url": "https://figma-mcp.developer.gradera.ai/mcp"
+    },
+    "jira-mcp-server": {
+      "url": "https://jira-mcp.developer.gradera.ai"
+    }
+  }
+}

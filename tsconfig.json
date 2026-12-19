@@ -1,0 +1,28 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "verbatimModuleSyntax": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "esModuleInterop": false,
+        "allowSyntheticDefaultImports": true,
+        "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+        "skipLibCheck": true,
+        "outDir": "dist",
+        "baseUrl": ".",
+        // shadcn generates imports as `@/lib/utils` and `@/components/ui/...`.
+        // Mirrored in rsbuild.config.ts and vitest.config.ts.
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    },
+    "include": ["src", "vitest.config.ts"]
+}

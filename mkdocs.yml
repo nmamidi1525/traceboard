@@ -1,0 +1,16 @@
+site_name: traceboard
+site_description: >
+  TraceBoard — standalone React SPA, embeddable in the
+  Platform Global Shell as a Module Federation remote. TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed
+docs_dir: docs
+
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Configuration: configuration.md
+  - CI/CD: ci-cd.md
+  - Deployment: deployment.md
+  - UI Agent: ui-agent.md
+  - AI Tools: ai-tools.md
+plugins:
+  - techdocs-core

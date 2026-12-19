@@ -1,0 +1,91 @@
+# traceboard — static React SPA served by nginx.
+#
+# ── Build-time vs runtime ────────────────────────────────────────────────────
+# This image contains ONLY static files. Every browser-visible configuration
+# value (API base URL, Auth0 tenant) is compiled into the JS bundle during
+# `docker build`; there is no runtime process that could read an env var.
+# Changing configuration therefore means rebuilding the image.
+#
+# NODE_AUTH_TOKEN is only needed during `docker build` (installs private npm
+# packages). It must NOT appear in this Deployment.
+#
+# 1) Local build + push
+#    export NODE_AUTH_TOKEN=ghp_...
+#    docker build -t <registry>/traceboard:0.1.0 \
+#      --secret id=npm_token,env=NODE_AUTH_TOKEN .
+#    docker push <registry>/traceboard:0.1.0
+#
+# 2) CI (GitHub Actions) — store the token in repo/org Actions secrets, then:
+#    uses: docker/build-push-action@v6
+#    with:
+#      secrets: npm_token={{ secrets.NODE_AUTH_TOKEN {{ '}}' }}
+#
+# ── Deploy ───────────────────────────────────────────────────────────────────
+# Update `image:` below to your pushed tag, then:
+#    kubectl apply -f k8s/traceboard.yaml
+#
+# NOTE: For production deployments, prefer Helm (see deploy/helm/app/) which
+# supports atomic rollouts, rollback, and environment-specific overrides.
+# This manifest is provided for reference and manual / quick-start use.
+#
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traceboard
+  namespace: sos-platform
+  labels:
+    app.kubernetes.io/name: traceboard
+    app.kubernetes.io/part-of: sos-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: traceboard
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: traceboard
+    spec:
+      containers:
+        - name: traceboard
+          image: us-central1-docker.pkg.dev/not-used/not-used/traceboard:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: traceboard
+  namespace: sos-platform
+  labels:
+    app.kubernetes.io/name: traceboard
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: traceboard
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

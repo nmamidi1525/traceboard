@@ -1,0 +1,12 @@
+{
+    "app.subtitle": "TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed",
+    "app.title": "TraceBoard",
+    "error.retry": "Try again",
+    "error.title": "Something went wrong",
+    "loading.label": "Loading",
+    "manifest.settings": "Settings",
+    "nav.group": "Applications",
+    "notFound.backHome": "Back to home",
+    "notFound.body": "The page you requested does not exist.",
+    "notFound.title": "Page not found"
+}

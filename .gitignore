@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env.local
+.env.*.local
+.__mf__temp/
+.rsbuild/
+*.tsbuildinfo
+.scannerwork/
+.sonar-local-report/
+.pnpm-store/

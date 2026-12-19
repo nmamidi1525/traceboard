@@ -1,0 +1,67 @@
+# Default values for traceboard.
+# Override at deploy time with --set flags or a custom values file.
+
+replicaCount: 2
+
+image:
+  repository: us-central1-docker.pkg.dev/not-used/not-used/traceboard
+  pullPolicy: Always
+  # Overridden by --set image.tag=$SHORT_SHA at deploy time
+  tag: latest
+
+fullnameOverride: "traceboard"
+
+service:
+  type: ClusterIP
+  # nginx listens on 8080 (non-privileged)
+  port: 8080
+  targetPort: 8080
+
+httproute:
+  enabled: true
+  hostname: app.example.com
+  parentRefs:
+    - name: external-http
+      namespace: shared-infra
+
+# ─────────────────────────────────────────────────────────────────────────────
+# NOTE: this is a STATIC SPA. Setting a VITE_* variable here has NO effect —
+# there is no server process to read it. Every browser-visible value is baked
+# into the bundle by `pnpm build` inside the Docker build. To change an API
+# URL or Auth0 tenant you must rebuild the image with the matching
+# --build-arg (see Dockerfile and .github/workflows/build-deploy.yml).
+#
+# The env block below is kept for genuinely runtime-only nginx concerns.
+# ─────────────────────────────────────────────────────────────────────────────
+env: {}
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 5
+  periodSeconds: 15
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 2
+  periodSeconds: 5
+
+podSecurityContext:
+  runAsNonRoot: false   # nginx:alpine needs root to write its pid/temp paths
+
+securityContext: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

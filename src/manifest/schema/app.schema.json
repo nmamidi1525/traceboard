@@ -1,0 +1,586 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sos-platform.gradera.ai/schema/app.manifest.json",
+  "title": "Application page manifest",
+  "description": "The single source of truth for this app's pages, navigation and routes. The ui-composer agent edits ONLY this file. src/manifest/PageRenderer.tsx turns it into React; no styling is ever generated.",
+  "type": "object",
+  "required": [
+    "pages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/page"
+      }
+    }
+  },
+  "definitions": {
+    "page": {
+      "type": "object",
+      "required": [
+        "id",
+        "route",
+        "title",
+        "iconName"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Stable identifier. Also the nav item id."
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/[a-z0-9/-]*$",
+          "description": "App-relative path. '/' is the index page."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Page and nav label. Run `pnpm ui:i18n-sync` to lift into locale catalogs."
+        },
+        "description": {
+          "type": "string"
+        },
+        "iconName": {
+          "type": "string",
+          "description": "Key from ICON_REGISTRY in src/components/ui/Icon.tsx."
+        },
+        "showInNav": {
+          "type": "boolean",
+          "default": true
+        },
+        "component": {
+          "type": "string",
+          "description": "Escape hatch: render a hand-written component instead of composed blocks. Must be registered in src/manifest/bespokePages.ts. Mutually exclusive with 'layout'."
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pageAction"
+          }
+        },
+        "layout": {
+          "$ref": "#/definitions/layout"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "layout"
+          ]
+        },
+        {
+          "required": [
+            "component"
+          ]
+        }
+      ]
+    },
+    "pageAction": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "iconName": {
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "description": "In-app path to navigate to on click."
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "type",
+        "regions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "stack",
+            "two-column-60-40",
+            "two-column-50-50",
+            "two-column-70-30"
+          ],
+          "description": "'stack' uses only the 'main' region. Two-column layouts use 'left' and 'right' and collapse to a single column below lg."
+        },
+        "regions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "main": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/block"
+              }
+            },
+            "left": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/block"
+              }
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/block"
+              }
+            }
+          }
+        }
+      }
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/cardGridBlock"
+        },
+        {
+          "$ref": "#/definitions/formBlock"
+        },
+        {
+          "$ref": "#/definitions/tableBlock"
+        },
+        {
+          "$ref": "#/definitions/sectionBlock"
+        }
+      ]
+    },
+    "sectionBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "section"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "cardGridBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "columns",
+        "cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "cardGrid"
+        },
+        "columns": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Cards per row at the widest breakpoint. Rows are implied by the number of cards."
+        },
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/card"
+          }
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "iconName": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "metricLabel": {
+          "type": "string"
+        },
+        "delta": {
+          "type": "string"
+        },
+        "trend": {
+          "enum": [
+            "up",
+            "down",
+            "flat"
+          ]
+        },
+        "binding": {
+          "$ref": "#/definitions/binding"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/cardAction"
+          }
+        }
+      }
+    },
+    "cardAction": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "iconName": {
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ]
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "endpoint"
+      ],
+      "additionalProperties": false,
+      "description": "Resolves live data through src/api/httpClient.ts. 'endpoint' must exist in src/api/api-catalog.json.",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "Endpoint id from api-catalog.json."
+        },
+        "select": {
+          "type": "string",
+          "description": "Dot path into the response, e.g. 'summary.activeSessions'."
+        },
+        "format": {
+          "enum": [
+            "text",
+            "number",
+            "count"
+          ],
+          "default": "text"
+        }
+      }
+    },
+    "tableBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "columns",
+        "binding"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "table"
+        },
+        "title": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/tableColumn"
+          }
+        },
+        "binding": {
+          "$ref": "#/definitions/binding"
+        },
+        "defaultSort": {
+          "$ref": "#/definitions/tableSort"
+        },
+        "pageSize": {
+          "enum": [
+            5,
+            10,
+            25,
+            50,
+            100
+          ],
+          "description": "Rows per page. Omit for a single un-paginated page. Client-side: the whole array is already fetched, so there is no second request. A closed set, so a manifest cannot encode an arbitrary page size."
+        },
+        "emptyMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "tableColumn": {
+      "type": "object",
+      "required": [
+        "key",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "format": {
+          "enum": [
+            "text",
+            "number",
+            "badge"
+          ]
+        },
+        "sortable": {
+          "const": true,
+          "description": "Lets the user sort by this column. Omit for a non-sortable column; false is not expressible, so the JSON has exactly one way to say each thing."
+        }
+      }
+    },
+    "tableSort": {
+      "type": "object",
+      "required": [
+        "key",
+        "direction"
+      ],
+      "additionalProperties": false,
+      "description": "Initial sort applied on first render. 'key' must name a column that declares sortable: true; pnpm ui:verify enforces both.",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      }
+    },
+    "formBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "fields",
+        "submit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "form"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ],
+          "default": 1
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/formField"
+          }
+        },
+        "submit": {
+          "$ref": "#/definitions/formSubmit"
+        }
+      }
+    },
+    "formField": {
+      "type": "object",
+      "required": [
+        "name",
+        "label",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "text",
+            "email",
+            "password",
+            "number",
+            "tel",
+            "date",
+            "textarea",
+            "select",
+            "checkbox"
+          ]
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "select"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ]
+    },
+    "formSubmit": {
+      "type": "object",
+      "required": [
+        "endpoint",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "Endpoint id from api-catalog.json."
+        },
+        "method": {
+          "enum": [
+            "POST",
+            "PUT",
+            "PATCH"
+          ],
+          "default": "POST"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "successMessage": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

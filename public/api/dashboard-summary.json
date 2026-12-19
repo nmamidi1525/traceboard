@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "activeServices": 1284,
+    "activeSessions": 9417,
+    "openIncidents": 3,
+    "throughputGbps": 42.8,
+    "uptimePercent": 99.97,
+    "provisioningQueue": 17
+  },
+  "updatedAt": "2026-08-01T09:00:00Z"
+}

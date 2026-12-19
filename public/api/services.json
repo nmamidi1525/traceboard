@@ -1,0 +1,256 @@
+{
+  "services": [
+    {
+      "id": "SVC-1042",
+      "name": "Cedar Ridge Senior Living",
+      "site": "Tampa, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 214,
+      "throughputMbps": 1840
+    },
+    {
+      "id": "SVC-1043",
+      "name": "Harbour Point Apartments",
+      "site": "Naples, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 168,
+      "throughputMbps": 940
+    },
+    {
+      "id": "SVC-1051",
+      "name": "Magnolia Court",
+      "site": "Orlando, FL",
+      "plan": "Fiber 2G",
+      "status": "Provisioning",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1055",
+      "name": "Palm Grove Estates",
+      "site": "Sarasota, FL",
+      "plan": "Fiber 500M",
+      "status": "Scheduled",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1061",
+      "name": "Lakeside Commons",
+      "site": "Jacksonville, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 301,
+      "throughputMbps": 1120
+    },
+    {
+      "id": "SVC-1068",
+      "name": "Willow Bend Village",
+      "site": "Fort Myers, FL",
+      "plan": "Fiber 1G",
+      "status": "Failed",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1072",
+      "name": "Beacon Hill Residences",
+      "site": "Miami, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 427,
+      "throughputMbps": 1980
+    },
+    {
+      "id": "SVC-1074",
+      "name": "Sundial Bay Towers",
+      "site": "Clearwater, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 256,
+      "throughputMbps": 960
+    },
+    {
+      "id": "SVC-1077",
+      "name": "Heron Landing",
+      "site": "Naples, FL",
+      "plan": "Fiber 500M",
+      "status": "Live",
+      "subscribers": 88,
+      "throughputMbps": 480
+    },
+    {
+      "id": "SVC-1081",
+      "name": "Coral Way Lofts",
+      "site": "Miami, FL",
+      "plan": "Fiber 1G",
+      "status": "Provisioning",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1083",
+      "name": "Verandah Senior Care",
+      "site": "Fort Myers, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 193,
+      "throughputMbps": 1760
+    },
+    {
+      "id": "SVC-1088",
+      "name": "Bayshore Crossing",
+      "site": "Tampa, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 342,
+      "throughputMbps": 1010
+    },
+    {
+      "id": "SVC-1090",
+      "name": "Silver Palms Village",
+      "site": "Bradenton, FL",
+      "plan": "Fiber 500M",
+      "status": "Scheduled",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1094",
+      "name": "Oakmont Terrace",
+      "site": "Orlando, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 117,
+      "throughputMbps": 920
+    },
+    {
+      "id": "SVC-1097",
+      "name": "Mariner's Watch",
+      "site": "St. Petersburg, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 278,
+      "throughputMbps": 1890
+    },
+    {
+      "id": "SVC-1103",
+      "name": "Kingfisher Point",
+      "site": "Naples, FL",
+      "plan": "Fiber 1G",
+      "status": "Failed",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1106",
+      "name": "Azalea Park Commons",
+      "site": "Jacksonville, FL",
+      "plan": "Fiber 500M",
+      "status": "Live",
+      "subscribers": 64,
+      "throughputMbps": 460
+    },
+    {
+      "id": "SVC-1109",
+      "name": "Tradewinds Senior Living",
+      "site": "Sarasota, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 205,
+      "throughputMbps": 1830
+    },
+    {
+      "id": "SVC-1112",
+      "name": "Sabal Creek Apartments",
+      "site": "Ocala, FL",
+      "plan": "Fiber 1G",
+      "status": "Provisioning",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1115",
+      "name": "Riverwalk Flats",
+      "site": "Tampa, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 389,
+      "throughputMbps": 975
+    },
+    {
+      "id": "SVC-1118",
+      "name": "Pelican Cove Estates",
+      "site": "Venice, FL",
+      "plan": "Fiber 500M",
+      "status": "Live",
+      "subscribers": 52,
+      "throughputMbps": 495
+    },
+    {
+      "id": "SVC-1121",
+      "name": "Grand Cypress Manor",
+      "site": "Orlando, FL",
+      "plan": "Fiber 2G",
+      "status": "Scheduled",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1124",
+      "name": "Seagrape Court",
+      "site": "Boca Raton, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 233,
+      "throughputMbps": 930
+    },
+    {
+      "id": "SVC-1127",
+      "name": "Northgate Senior Suites",
+      "site": "Gainesville, FL",
+      "plan": "Fiber 500M",
+      "status": "Live",
+      "subscribers": 79,
+      "throughputMbps": 470
+    },
+    {
+      "id": "SVC-1130",
+      "name": "Harborlight Residences",
+      "site": "Destin, FL",
+      "plan": "Fiber 2G",
+      "status": "Live",
+      "subscribers": 164,
+      "throughputMbps": 1770
+    },
+    {
+      "id": "SVC-1133",
+      "name": "Cypress Landing",
+      "site": "Lakeland, FL",
+      "plan": "Fiber 1G",
+      "status": "Provisioning",
+      "subscribers": 0,
+      "throughputMbps": 0
+    },
+    {
+      "id": "SVC-1136",
+      "name": "Windward Bay Village",
+      "site": "Melbourne, FL",
+      "plan": "Fiber 1G",
+      "status": "Live",
+      "subscribers": 298,
+      "throughputMbps": 945
+    },
+    {
+      "id": "SVC-1139",
+      "name": "Live Oak Commons",
+      "site": "Tallahassee, FL",
+      "plan": "Fiber 500M",
+      "status": "Live",
+      "subscribers": 71,
+      "throughputMbps": 455
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+apiVersion: v2
+name: traceboard
+# JSON-encoded so a colon in the description cannot break the chart metadata.
+description: "TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed"
+type: application
+version: 0.1.0
+appVersion: "latest"
