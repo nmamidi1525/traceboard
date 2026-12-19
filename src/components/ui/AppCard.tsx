@@ -112,7 +112,7 @@ export function AppCard({
                             )}
                         </div>
                     )}
-                    {metricLabel && (
+                    {metric && metricLabel && (
                         <p className="mt-0.5 text-xs text-muted-foreground">{metricLabel}</p>
                     )}
                     {children}

@@ -174,7 +174,7 @@ describe('BlockRenderer', () => {
         expect(screen.getByText('services live')).toBeInTheDocument();
     });
 
-    it('shows an em dash for a card bound to an unknown endpoint', async () => {
+    it('renders the error EmptyState for a card bound to an unknown endpoint', async () => {
         const block: CardGridBlock = {
             type: 'cardGrid',
             columns: 1,
@@ -189,7 +189,11 @@ describe('BlockRenderer', () => {
 
         renderBlock(block);
 
-        await waitFor(() => expect(screen.getByText('—')).toBeInTheDocument());
+        await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
+        expect(screen.getByRole('alert')).toHaveTextContent('Unknown endpoint');
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            '"not-in-the-catalog" is not declared in src/api/api-catalog.json.',
+        );
     });
 
     it('renders card actions as buttons', () => {

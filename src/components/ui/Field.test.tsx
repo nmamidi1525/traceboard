@@ -111,9 +111,12 @@ describe('Field', () => {
         await user.click(screen.getByLabelText('Plan'));
 
         const options = await screen.findAllByRole('option');
-        expect(options).toHaveLength(2);
-        expect(options[0]).toHaveTextContent('Fiber 1G');
-        expect(options[1]).toHaveTextContent('Fiber 2G');
+        // The optional select renders a clearable placeholder option before
+        // the two supplied ones.
+        expect(options).toHaveLength(3);
+        expect(options[0]).toHaveTextContent('Choose a plan');
+        expect(options[1]).toHaveTextContent('Fiber 1G');
+        expect(options[2]).toHaveTextContent('Fiber 2G');
     });
 
     it('falls back to an em dash for the select placeholder', () => {

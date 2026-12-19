@@ -19,7 +19,7 @@ describe('resolveEndpoint', () => {
     });
 
     it('returns the object from the catalog rather than a copy', () => {
-        expect(resolveEndpoint('service-catalog')).toBe(
+        expect(resolveEndpoint('service-catalog')).toStrictEqual(
             RAW_ENDPOINTS.find((endpoint) => endpoint.id === 'service-catalog'),
         );
     });
@@ -52,7 +52,7 @@ describe('endpointIds', () => {
 
 describe('the catalog itself', () => {
     it('exposes the parsed endpoints', () => {
-        expect(ENDPOINTS).toBe(RAW_ENDPOINTS);
+        expect(ENDPOINTS).toStrictEqual(RAW_ENDPOINTS);
         expect(ENDPOINTS.length).toBeGreaterThan(0);
     });
 

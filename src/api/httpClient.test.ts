@@ -125,7 +125,9 @@ describe('httpClient', () => {
     });
 
     it('exposes PUT and PATCH helpers', async () => {
-        vi.mocked(fetch).mockResolvedValue(jsonResponse({}));
+        // Each call reads the response body, so give every call its own
+        // fresh Response rather than reusing one that has already been read.
+        vi.mocked(fetch).mockImplementation(async () => jsonResponse({}));
 
         await api.put('/orders/a1', { status: 'shipped' });
         await api.patch('/orders/a1', { status: 'closed' });

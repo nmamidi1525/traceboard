@@ -30,7 +30,7 @@ export function EmbeddedRoutes() {
                     />
                 )
             )}
-            <Route path="*" element={<Navigate to="." replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );
 }

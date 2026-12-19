@@ -2,13 +2,53 @@ import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
+// Newer Node versions (22+) ship an experimental `globalThis.localStorage`
+// accessor that resolves to `undefined` unless --localstorage-file is given.
+// In a jsdom test environment that accessor (Node's, not jsdom's) shadows the
+// storage the tests rely on, so `localStorage.getItem` throws "Cannot read
+// properties of undefined". Because `window === globalThis` here, patching the
+// global fixes every bare `localStorage` call in tests and in the modules under
+// test. Install a small in-memory implementation to stand in for the one Node
+// suppressed.
+const storage = (() => {
+    const data = new Map<string, string>();
+    return {
+        get length() {
+            return data.size;
+        },
+        clear() {
+            data.clear();
+        },
+        getItem(key: string) {
+            return data.has(key) ? (data.get(key) as string) : null;
+        },
+        key(index: number) {
+            return Array.from(data.keys())[index] ?? null;
+        },
+        removeItem(key: string) {
+            data.delete(key);
+        },
+        setItem(key: string, value: string) {
+            data.set(key, String(value));
+        },
+    };
+})();
+
+if (typeof globalThis.localStorage === 'undefined') {
+    Object.defineProperty(globalThis, 'localStorage', {
+        value: storage,
+        writable: true,
+        configurable: true,
+    });
+}
+
 afterEach(() => {
     cleanup();
     vi.clearAllMocks();
 });
 
 beforeEach(() => {
-    localStorage.clear();
+    globalThis.localStorage.clear();
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
 });
