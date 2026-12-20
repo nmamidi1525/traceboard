@@ -25,6 +25,14 @@ export default {
                 ],
             },
             colors: {
+                navy: {
+                    DEFAULT: 'hsl(var(--navy, 214 50% 24.5%))',
+                    foreground: 'hsl(var(--navy-foreground, 0 0% 98%))',
+                },
+                'brand-blue': {
+                    DEFAULT: 'hsl(var(--brand-blue, 221 83.2% 53.3%))',
+                    foreground: 'hsl(var(--brand-blue-foreground, 0 0% 98%))',
+                },
                 border: 'hsl(var(--border, 240 5.9% 90%))',
                 input: 'hsl(var(--input, 240 5.9% 90%))',
                 ring: 'hsl(var(--ring, 240 5% 64.9%))',

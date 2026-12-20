@@ -8,5 +8,11 @@
     "nav.group": "Applications",
     "notFound.backHome": "Volver al inicio",
     "notFound.body": "La p\u00e1gina solicitada no existe.",
-    "notFound.title": "P\u00e1gina no encontrada"
+    "notFound.title": "P\u00e1gina no encontrada",
+    "portfolio.approvals.tab": "Aprobaciones",
+    "portfolio.overview.tab": "Resumen",
+    "portfolio.projects.tab": "Proyectos",
+    "portfolio.releases.tab": "Lanzamientos",
+    "portfolio.section.comingSoon": "Esta secci\u00f3n se construir\u00e1 en el pr\u00f3ximo checkpoint.",
+    "portfolio.tabs.label": "Secciones del portafolio"
 }

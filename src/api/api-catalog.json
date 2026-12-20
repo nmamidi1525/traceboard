@@ -77,6 +77,16 @@
         "support.truckRollsScheduled",
         "support.remoteResolutionsToday"
       ]
+    },
+    {
+      "id": "projects",
+      "path": "/api/projects.json",
+      "method": "GET",
+      "description": "The TraceBoard project portfolio with IES stages, steps, gates and findings.",
+      "returns": "object",
+      "fields": [
+        "projects"
+      ]
     }
   ]
 }

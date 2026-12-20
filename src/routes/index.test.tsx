@@ -45,7 +45,7 @@ function renderAt(path: string) {
 }
 
 /** Every page renders `page-<id>` except the ejected ones, which own their markup. */
-const TESTID_BY_PAGE_ID: Record<string, string> = { settings: 'settings-page' };
+const TESTID_BY_PAGE_ID: Record<string, string> = { home: 'portfolio-page', settings: 'settings-page' };
 
 function testIdFor(id: string): string {
     return TESTID_BY_PAGE_ID[id] ?? `page-${id}`;
@@ -95,5 +95,29 @@ describe('EmbeddedRoutes', () => {
         renderAt('/definitely-not-a-route');
 
         expect(screen.queryByTestId('not-found-page')).not.toBeInTheDocument();
+    });
+
+    it('renders the portfolio index page with four tabs and no new sidebar entry', () => {
+        renderAt('/');
+
+        expect(screen.getByTestId('portfolio-page')).toBeInTheDocument();
+
+        // The four portfolio tabs are labelled and the first is active.
+        const tabs = screen.getByRole('navigation', { name: 'portfolio.tabs.label' });
+        expect(tabs).toBeInTheDocument();
+        const links = screen.getAllByRole('link');
+        expect(links.map((l) => l.textContent)).toEqual([
+            'portfolio.overview.tab',
+            'portfolio.projects.tab',
+            'portfolio.approvals.tab',
+            'portfolio.releases.tab',
+        ]);
+        expect(screen.getByRole('link', { name: 'portfolio.overview.tab' })).toHaveAttribute(
+            'aria-current',
+            'page',
+        );
+        expect(screen.getByRole('link', { name: 'portfolio.projects.tab' })).not.toHaveAttribute(
+            'aria-current',
+        );
     });
 });

@@ -7,12 +7,7 @@
       "title": "TraceBoard",
       "description": "TraceBoard: a traceable record of how each AI-built app was specified, built, reviewed and deployed",
       "iconName": "Home",
-      "layout": {
-        "type": "stack",
-        "regions": {
-          "main": []
-        }
-      }
+      "component": "PortfolioPage"
     },
     {
       "id": "settings",

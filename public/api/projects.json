@@ -1,0 +1,169 @@
+{
+  "projects": [
+    {
+      "id": "payments-gateway",
+      "name": "Payments Gateway",
+      "owner": "A. Rao",
+      "stack": "Java / Kafka",
+      "repoUrl": "https://github.com/acme/payments-gateway",
+      "deployUrl": "https://payments-gateway.example.com",
+      "stage": "Deployed",
+      "steps": [
+        { "id": "pg-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "A. Rao", "commit": "a1b2c3d", "date": "2026-12-01T09:00:00Z", "result": "Passed" },
+        { "id": "pg-c1", "command": "/build", "agent": "Implementer", "approvedBy": "A. Rao", "commit": "e4f5a6b", "date": "2026-12-03T09:00:00Z", "result": "Passed" },
+        { "id": "pg-c2", "command": "/build", "agent": "Implementer", "approvedBy": "A. Rao", "commit": "c7d8e9f", "date": "2026-12-05T09:00:00Z", "result": "Passed" },
+        { "id": "pg-review", "command": "/review", "agent": "Reviewer", "approvedBy": "M. Benitez", "commit": "0a1b2c3", "date": "2026-12-07T09:00:00Z", "result": "Passed" },
+        { "id": "pg-finish", "command": "/finish", "agent": "All", "approvedBy": "M. Benitez", "commit": "d4e5f6a", "date": "2026-12-09T09:00:00Z", "result": "Passed" },
+        { "id": "pg-deploy", "command": "/deploy", "agent": "Implementer", "approvedBy": "A. Rao", "commit": "7b8c9d0", "date": "2026-12-10T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": true }
+      ],
+      "findings": [],
+      "changes": []
+    },
+    {
+      "id": "leave-request",
+      "name": "Leave Request App",
+      "owner": "M. Benitez",
+      "stack": "React",
+      "repoUrl": "https://github.com/acme/leave-request",
+      "deployUrl": "https://leave-request.example.com",
+      "stage": "Deployed",
+      "steps": [
+        { "id": "lr-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "M. Benitez", "commit": "11aa22b", "date": "2026-11-20T09:00:00Z", "result": "Passed" },
+        { "id": "lr-c1", "command": "/build", "agent": "Implementer", "approvedBy": "M. Benitez", "commit": "33cc44d", "date": "2026-11-22T09:00:00Z", "result": "Passed" },
+        { "id": "lr-review", "command": "/review", "agent": "Reviewer", "approvedBy": "S. Osei", "commit": "55ee66f", "date": "2026-11-24T09:00:00Z", "result": "Passed" },
+        { "id": "lr-finish", "command": "/finish", "agent": "All", "approvedBy": "S. Osei", "commit": "77aa88b", "date": "2026-11-26T09:00:00Z", "result": "Passed" },
+        { "id": "lr-deploy", "command": "/deploy", "agent": "Implementer", "approvedBy": "M. Benitez", "commit": "99cc00d", "date": "2026-11-27T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": true }
+      ],
+      "findings": [],
+      "changes": []
+    },
+    {
+      "id": "claims-portal",
+      "name": "Claims Portal",
+      "owner": "S. Osei",
+      "stack": "Node",
+      "repoUrl": "https://github.com/acme/claims-portal",
+      "deployUrl": "",
+      "stage": "Needs attention",
+      "steps": [
+        { "id": "cp-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "S. Osei", "commit": "ab12cd3", "date": "2026-12-08T09:00:00Z", "result": "Passed" },
+        { "id": "cp-c1", "command": "/build", "agent": "Implementer", "approvedBy": "S. Osei", "commit": "ef34gh5", "date": "2026-12-10T09:00:00Z", "result": "Passed" },
+        { "id": "cp-review", "command": "/review", "agent": "Reviewer", "approvedBy": "J. Wallace", "commit": "ij56kl7", "date": "2026-12-12T09:00:00Z", "result": "Needs rework" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": true }
+      ],
+      "findings": [
+        { "id": "cp-fix1", "severity": "Should fix", "title": "Loading state flashes on slow connections", "fixed": false }
+      ],
+      "changes": []
+    },
+    {
+      "id": "reporting-dash",
+      "name": "Reporting Dashboard",
+      "owner": "J. Wallace",
+      "stack": "Python",
+      "repoUrl": "https://github.com/acme/reporting-dash",
+      "deployUrl": "",
+      "stage": "Review",
+      "steps": [
+        { "id": "rd-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "J. Wallace", "commit": "aa11bb2", "date": "2026-12-11T09:00:00Z", "result": "Passed" },
+        { "id": "rd-c1", "command": "/build", "agent": "Implementer", "approvedBy": "J. Wallace", "commit": "cc33dd4", "date": "2026-12-14T09:00:00Z", "result": "Passed" },
+        { "id": "rd-change", "command": "/change", "agent": "Analyst", "approvedBy": undefined, "commit": "ee55ff6", "date": "2026-12-16T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": false }
+      ],
+      "findings": [],
+      "changes": []
+    },
+    {
+      "id": "auth-migration",
+      "name": "Auth Migration",
+      "owner": "L. Tran",
+      "stack": "Go",
+      "repoUrl": "https://github.com/acme/auth-migration",
+      "deployUrl": "",
+      "stage": "Change",
+      "steps": [
+        { "id": "am-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "L. Tran", "commit": "11aa33b", "date": "2026-12-05T09:00:00Z", "result": "Passed" },
+        { "id": "am-c1", "command": "/build", "agent": "Implementer", "approvedBy": "L. Tran", "commit": "44cc66d", "date": "2026-12-09T09:00:00Z", "result": "Passed" },
+        { "id": "am-change", "command": "/change", "agent": "Analyst", "approvedBy": undefined, "commit": "77ee99f", "date": "2026-12-15T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": true }
+      ],
+      "findings": [
+        { "id": "am-block1", "severity": "Blocking", "title": "Token refresh drops the user session", "fixed": false }
+      ],
+      "changes": [
+        { "id": "C1", "summary": "Add token refresh retry", "date": "2026-12-15T09:00:00Z" }
+      ]
+    },
+    {
+      "id": "mobile-check-in",
+      "name": "Mobile Check-in",
+      "owner": "P. Novak",
+      "stack": "React Native",
+      "repoUrl": "https://github.com/acme/mobile-check-in",
+      "deployUrl": "",
+      "stage": "Finish",
+      "steps": [
+        { "id": "mc-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "P. Novak", "commit": "aa12bb3", "date": "2026-12-02T09:00:00Z", "result": "Passed" },
+        { "id": "mc-c1", "command": "/build", "agent": "Implementer", "approvedBy": "P. Novak", "commit": "cc45dd6", "date": "2026-12-06T09:00:00Z", "result": "Passed" },
+        { "id": "mc-review", "command": "/review", "agent": "Reviewer", "approvedBy": "A. Rao", "commit": "ee78ff9", "date": "2026-12-10T09:00:00Z", "result": "Passed" },
+        { "id": "mc-finish", "command": "/finish", "agent": "All", "approvedBy": "P. Novak", "commit": "001a2b3", "date": "2026-12-18T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": true }
+      ],
+      "findings": [],
+      "changes": []
+    },
+    {
+      "id": "data-pipeline",
+      "name": "Data Pipeline",
+      "owner": "A. Rao",
+      "stack": "Python / Airflow",
+      "repoUrl": "https://github.com/acme/data-pipeline",
+      "deployUrl": "",
+      "stage": "Build",
+      "steps": [
+        { "id": "dp-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "A. Rao", "commit": "11cc22d", "date": "2026-12-13T09:00:00Z", "result": "Passed" },
+        { "id": "dp-c1", "command": "/build", "agent": "Implementer", "approvedBy": "J. Wallace", "commit": "33ee44f", "date": "2026-12-17T09:00:00Z", "result": "Passed" }
+      ],
+      "gates": [
+        { "name": "Typecheck", "passed": true },
+        { "name": "Lint", "passed": true },
+        { "name": "UI gate", "passed": true },
+        { "name": "Unit tests", "passed": false }
+      ],
+      "findings": [],
+      "changes": []
+    }
+  ]
+}

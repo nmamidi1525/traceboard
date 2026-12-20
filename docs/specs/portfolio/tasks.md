@@ -1,19 +1,19 @@
 # Tasks — TraceBoard portfolio
 
 ## C1 Portfolio shell with tabs + demo data
-Status: Not started
+Status: Done (2026-12-20)
 Rules: R1, R2, R6, R12, R13
 
 Tasks:
-- [ ] Test: domain unit tests (score + verdict) using curated fixtures covering every branch — Blocking finding, red gate, Needs-rework step, unfixed Should-fix, all-clear; average; releasable; pending approvals.
-- [ ] Test: demo `projects` endpoint resolves via the catalog (REFERENCE/`ui:verify`).
-- [ ] Code: `src/portfolio/domain.ts` — pure `deriveScore`, `deriveVerdict`, `averageScore`, `releasable`, `pendingApprovals` (R3, R4).
-- [ ] Code: `public/api/projects.json` — 6–8 fictional projects (id, name, owner, stack, repoUrl, deployUrl, stage, steps[], gates[], findings[], changes[]).
-- [ ] Code: register `projects` endpoint in `src/api/api-catalog.json`.
-- [ ] Code: `src/pages/portfolio/PortfolioPage.tsx` — index page with `NavTabs` (Overview, Projects, Approvals, Releases) and active-tab state; renders one tab content area (R1).
-- [ ] Code: register `PortfolioPage` in `src/manifest/bespokePages.ts` and switch the `home` page to `component: "PortfolioPage"` in `src/app.manifest.json`.
-- [ ] Code: add navy `--navy`, accent `--brand-blue` and verdict tone tokens to `src/styles/tokens.css` (light + dark) (R6, Q5/Q6).
-- [ ] Test: `src/routes/index.test.tsx` — `/` renders the portfolio page; tab bar has four labelled tabs with `aria-current`; no new sidebar entry appears.
+- [x] Test: domain unit tests (score + verdict) using curated fixtures covering every branch — Blocking finding, red gate, Needs-rework step, unfixed Should-fix, all-clear; average; releasable; pending approvals.
+- [x] Test: demo `projects` endpoint resolves via the catalog (REFERENCE/`ui:verify`).
+- [x] Code: `src/portfolio/domain.ts` — pure `deriveScore`, `deriveVerdict`, `averageScore`, `releasable`, `pendingApprovals` (R3, R4).
+- [x] Code: `public/api/projects.json` — 6–8 fictional projects (id, name, owner, stack, repoUrl, deployUrl, stage, steps[], gates[], findings[], changes[]).
+- [x] Code: register `projects` endpoint in `src/api/api-catalog.json`.
+- [x] Code: `src/pages/portfolio/PortfolioPage.tsx` — index page with `NavTabs` (Overview, Projects, Approvals, Releases) and active-tab state; renders one tab content area (R1).
+- [x] Code: register `PortfolioPage` in `src/manifest/bespokePages.ts` and switch the `home` page to `component: "PortfolioPage"` in `src/app.manifest.json`.
+- [x] Code: add navy `--navy`, accent `--brand-blue` and verdict tone tokens to `src/styles/tokens.css` (light + dark) (R6, Q5/Q6).
+- [x] Test: `src/routes/index.test.tsx` — `/` renders the portfolio page; tab bar has four labelled tabs with `aria-current`; no new sidebar entry appears.
 Files: src/portfolio/domain.ts, src/portfolio/domain.test.ts, public/api/projects.json, src/api/api-catalog.json, src/pages/portfolio/PortfolioPage.tsx, src/manifest/bespokePages.ts, src/app.manifest.json, src/styles/tokens.css, src/routes/index.test.tsx
 Done when: pnpm verify green; `/` shows the four tabs and at least one demo tab renders; verdict/score unit tests pass.
 Demo (30 s): open http://localhost:3100/ → the four tabs (Overview, Projects, Approvals, Releases) are visible across the top; click each tab and the content area switches; no sidebar growth.

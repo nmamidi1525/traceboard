@@ -47,6 +47,12 @@
   --warning: 32.1 94.6% 43.7%;
   --warning-foreground: 210 20% 98%;
 
+  /* Brand: corporate navy header/sidebar and the single accent blue (R6). */
+  --navy: 214 50% 24.5%;              /* #1E3A5F */
+  --navy-foreground: 0 0% 98%;
+  --brand-blue: 221 83.2% 53.3%;      /* #2563EB */
+  --brand-blue-foreground: 0 0% 98%;
+
   --border: 240 5.9% 90%;
   --input: 240 5.9% 90%;
   --ring: 240 5% 64.9%;
@@ -83,6 +89,12 @@
   --success-foreground: 240 10% 3.9%;
   --warning: 37.7 92.1% 50.2%;
   --warning-foreground: 240 10% 3.9%;
+
+  /* Brand: a slightly lighter navy in dark mode for contrast on dark cards. */
+  --navy: 214 50% 34%;
+  --navy-foreground: 0 0% 98%;
+  --brand-blue: 221 83.2% 66%;
+  --brand-blue-foreground: 240 10% 3.9%;
 
   --border: 240 5.9% 26.7%;            /* #3F3F46 */
   --input: 240 5.9% 26.7%;

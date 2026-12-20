@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { PortfolioPage } from '../pages/portfolio/PortfolioPage';
 import { SettingsPage } from '../pages/SettingsPage';
 
 /**
@@ -13,5 +14,6 @@ import { SettingsPage } from '../pages/SettingsPage';
  * still build from src/components/ui — `pnpm ui:verify` checks that.
  */
 export const BESPOKE_PAGES: Record<string, ComponentType> = {
+    PortfolioPage,
     SettingsPage,
 };
