@@ -1,0 +1,73 @@
+# Tasks — TraceBoard portfolio
+
+## C1 Portfolio shell with tabs + demo data
+Status: Not started
+Rules: R1, R2, R6, R12, R13
+
+Tasks:
+- [ ] Test: domain unit tests (score + verdict) using curated fixtures covering every branch — Blocking finding, red gate, Needs-rework step, unfixed Should-fix, all-clear; average; releasable; pending approvals.
+- [ ] Test: demo `projects` endpoint resolves via the catalog (REFERENCE/`ui:verify`).
+- [ ] Code: `src/portfolio/domain.ts` — pure `deriveScore`, `deriveVerdict`, `averageScore`, `releasable`, `pendingApprovals` (R3, R4).
+- [ ] Code: `public/api/projects.json` — 6–8 fictional projects (id, name, owner, stack, repoUrl, deployUrl, stage, steps[], gates[], findings[], changes[]).
+- [ ] Code: register `projects` endpoint in `src/api/api-catalog.json`.
+- [ ] Code: `src/pages/portfolio/PortfolioPage.tsx` — index page with `NavTabs` (Overview, Projects, Approvals, Releases) and active-tab state; renders one tab content area (R1).
+- [ ] Code: register `PortfolioPage` in `src/manifest/bespokePages.ts` and switch the `home` page to `component: "PortfolioPage"` in `src/app.manifest.json`.
+- [ ] Code: add navy `--navy`, accent `--brand-blue` and verdict tone tokens to `src/styles/tokens.css` (light + dark) (R6, Q5/Q6).
+- [ ] Test: `src/routes/index.test.tsx` — `/` renders the portfolio page; tab bar has four labelled tabs with `aria-current`; no new sidebar entry appears.
+Files: src/portfolio/domain.ts, src/portfolio/domain.test.ts, public/api/projects.json, src/api/api-catalog.json, src/pages/portfolio/PortfolioPage.tsx, src/manifest/bespokePages.ts, src/app.manifest.json, src/styles/tokens.css, src/routes/index.test.tsx
+Done when: pnpm verify green; `/` shows the four tabs and at least one demo tab renders; verdict/score unit tests pass.
+Demo (30 s): open http://localhost:3100/ → the four tabs (Overview, Projects, Approvals, Releases) are visible across the top; click each tab and the content area switches; no sidebar growth.
+
+## C2 Overview summary tiles + recent activity
+Status: Not started
+Rules: R5, R7, R8, R12, R13
+
+Tasks:
+- [ ] Test: OverviewSection renders five tiles (Projects, Ready to release, Needs attention, Blocked, Average Trace score) with the correct derived numbers from a fixed query result; verdict tiles only use verdict colours.
+- [ ] Test: recent-activity list shows the latest steps across projects, newest first, with person/date; empty state when no steps.
+- [ ] Code: `src/pages/portfolio/OverviewSection.tsx` — `cardGrid` of five `AppCard` metric tiles + a recent-activity list (R7).
+- [ ] Test: `src/routes/index.test.tsx` — Overview is the default active tab and shows the tiles.
+Files: src/pages/portfolio/OverviewSection.tsx, src/pages/portfolio/OverviewSection.test.tsx, src/routes/index.test.tsx
+Done when: pnpm verify green; Overview tab shows five tiles and a recent-activity list with fixed demo numbers.
+Demo (30 s): open http://localhost:3100/ → Overview is active; five tiles show projects/ready/needs attention/blocked/average score; the recent-activity list scrolls newest-first.
+
+## C3 Projects grid with verdict badge → trace page
+Status: Not started
+Rules: R5, R8, R13
+
+Tasks:
+- [ ] Test: ProjectsSection renders a card per project with Trace score, stage and verdict badge; the verdict badge texts and colours match the verdict; clicking a card navigates to `/projects/:id`.
+- [ ] Test: TracePage reads the `:id`, fetches that project, and renders its steps in order with command, agent, approving person, commit, date, result; a back link returns to the projects tab; unknown id shows the empty state.
+- [ ] Code: `src/pages/portfolio/ProjectsSection.tsx` — `cardGrid` of project `AppCard`s with score, stage and `VerdictBadge`; whole card navigates (via an action `href` or onCard click) (R8).
+- [ ] Code: `src/pages/portfolio/TracePage.tsx` — timeline of steps, semantic ordered list, per R9.
+- [ ] Code: `src/components/ui/VerdictBadge.tsx` (+ barrel export) and/or a verdict tone in `badgeVariants` — green/amber/red only for verdicts (R5, Q6).
+- [ ] Code: register `TracePage` in `bespokePages.ts`; add the `trace` page (route `/projects/:id`, `showInNav: false`) to `src/app.manifest.json`.
+- [ ] Test: `src/routes/index.test.tsx` — `/projects/:id` renders the trace page in both route tables; it has no sidebar entry.
+Files: src/pages/portfolio/ProjectsSection.tsx, src/pages/portfolio/TracePage.tsx, src/components/ui/VerdictBadge.tsx, src/components/ui/index.ts, src/pages/portfolio/ProjectsSection.test.tsx, src/pages/portfolio/TracePage.test.tsx, src/manifest/bespokePages.ts, src/app.manifest.json, src/routes/index.test.tsx
+Done when: pnpm verify green; Projects tab lists every project with score/stage/verdict; clicking a card opens its trace timeline and Back returns.
+Demo (30 s): open http://localhost:3100/ → Projects tab → a grid of cards each with score, stage and a coloured verdict badge → click "Payments Gateway" → its trace timeline shows spec → build → review → finish → deploy → click Back.
+
+## C4 Approvals + Releases sections
+Status: Not started
+Rules: R10, R11, R13
+
+Tasks:
+- [ ] Test: ApprovalsSection renders every step waiting for or given an approval with the person and when; empty state when none.
+- [ ] Test: ReleasesSection renders only projects that are Ready to release or Deployed, each with its deploy link; empty state when none.
+- [ ] Code: `src/pages/portfolio/ApprovalsSection.tsx` — `DataTable` (or list) of approval steps with approver + date (R10).
+- [ ] Code: `src/pages/portfolio/ReleasesSection.tsx` — list of ready/deployed projects with a deploy link from `deployUrl` (R11).
+- [ ] Test: `src/routes/index.test.tsx` — Approvals and Releases tabs render their sections as active tabs.
+Files: src/pages/portfolio/ApprovalsSection.tsx, src/pages/portfolio/ReleasesSection.tsx, src/pages/portfolio/ApprovalsSection.test.tsx, src/pages/portfolio/ReleasesSection.test.tsx, src/routes/index.test.tsx
+Done when: pnpm verify green; Approvals and Releases tabs show the correct demo data with who/when and deploy links.
+Demo (30 s): open http://localhost:3100/ → Approvals tab shows each approval step with approver and date → Releases tab lists "Payments Gateway" (ready, has a deploy link) and the deployed projects with working links.
+
+## C5 Finish
+Status: Not started
+Rules: R1–R13
+
+Tasks:
+- [ ] pnpm verify and pnpm build green.
+- [ ] Independent review; fix blocking and should-fix findings.
+- [ ] Confirm demo mode (no Auth0 domain) still renders the portfolio without login.
+- [ ] Confirm both render modes: standalone sidebar shows one "TraceBoard" entry; embedded `NavTabs`/portfolio renders inside the shell.
+- [ ] Feature page docs/features/portfolio.md.

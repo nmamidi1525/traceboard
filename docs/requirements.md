@@ -36,3 +36,13 @@ gets a **TraceBoard**: one page that proves how it was delivered.
 
 ## Out of scope (for now)
 Live GitHub API reads, editing data, real customer data.
+
+## Look and feel
+- Corporate, calm style: navy (#1E3A5F) header and sidebar, slate grey text, white cards, one accent blue (#2563EB).
+- Verdict colours only: green = Ready to release, amber = Needs attention, red = Blocked.
+- Tabs across the top of the main area: Overview, Projects, Approvals, Releases.
+- Overview: summary tiles (projects, ready, needs attention, blocked, average Trace score) and a recent-activity list.
+- Projects: project cards with Trace score, stage and verdict badge; click a card to open its trace page (timeline of steps).
+- Approvals: every step waiting for or given a person's approval, with who and when.
+- Releases: projects that are Ready to release or Deployed, with their deploy link.
+- Rounded cards, soft shadows, clear spacing; works in light and dark mode and on mobile.
