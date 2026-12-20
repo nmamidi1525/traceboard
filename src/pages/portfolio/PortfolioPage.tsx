@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from '@gradera/platform-sdk/i18n';
 import { EmptyState, NavTabs, PageHeader } from '../../components/ui';
 import { I18N_DOMAIN } from '../../navigation';
+import { OverviewSection } from './OverviewSection';
 
 /** The four portfolio sections, rendered across the top of the main area (R1). */
 export const PORTFOLIO_TABS = ['overview', 'projects', 'approvals', 'releases'] as const;
@@ -60,10 +61,14 @@ export function PortfolioPage() {
             />
 
             <div className="px-6 py-6">
-                <EmptyState
-                    title={ts(`portfolio.${active}.tab`)}
-                    description={ts('portfolio.section.comingSoon')}
-                />
+                            {active === 'overview' ? (
+                                <OverviewSection />
+                            ) : (
+                                <EmptyState
+                                    title={ts(`portfolio.${active}.tab`)}
+                                    description={ts('portfolio.section.comingSoon')}
+                                />
+                            )}
             </div>
         </div>
     );

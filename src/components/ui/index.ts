@@ -35,3 +35,4 @@ export { Icon, iconElement, ICON_NAMES, ICON_REGISTRY, DEFAULT_ICON_NAME, type I
 export { NavTabs, navTabVariants, type NavTabsProps, type NavTabItem } from './NavTabs';
 export { PageHeader, type PageHeaderProps, type PageHeaderAction } from './PageHeader';
 export { Surface, surfaceVariants, type SurfaceProps } from './Surface';
+export { SummaryTile, type SummaryTileProps, type SummaryTileTone } from './SummaryTile';

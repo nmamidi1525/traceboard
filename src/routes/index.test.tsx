@@ -51,9 +51,57 @@ function testIdFor(id: string): string {
     return TESTID_BY_PAGE_ID[id] ?? `page-${id}`;
 }
 
+/** Two projects: one Ready (Deployed, clean), one Blocked (unfixed Blocking finding). */
+const PROJECTS_FIXTURE = [
+    {
+        id: 'payments-gateway',
+        name: 'Payments Gateway',
+        owner: 'A. Rao',
+        stack: 'Java / Kafka',
+        stage: 'Deployed',
+        repoUrl: '',
+        deployUrl: 'https://payments-gateway.example.com',
+        steps: [
+            { id: 'pg-1', command: '/spec', agent: 'Analyst', approvedBy: 'A. Rao', commit: 'abc1234', date: '2026-12-01T09:00:00Z', result: 'Passed' },
+            { id: 'pg-2', command: '/build', agent: 'Implementer', approvedBy: 'A. Rao', commit: 'def5678', date: '2026-12-03T09:00:00Z', result: 'Passed' },
+        ],
+        gates: [
+            { name: 'Typecheck', passed: true },
+            { name: 'Lint', passed: true },
+            { name: 'UI gate', passed: true },
+            { name: 'Unit tests', passed: true },
+        ],
+        findings: [],
+        changes: [],
+    },
+    {
+        id: 'auth-migration',
+        name: 'Auth Migration',
+        owner: 'L. Tran',
+        stack: 'Go',
+        stage: 'Change',
+        repoUrl: '',
+        deployUrl: '',
+        steps: [
+            { id: 'am-1', command: '/spec', agent: 'Analyst', approvedBy: 'L. Tran', commit: '1111111', date: '2026-12-05T09:00:00Z', result: 'Passed' },
+        ],
+        gates: [
+            { name: 'Typecheck', passed: true },
+            { name: 'Lint', passed: true },
+            { name: 'UI gate', passed: true },
+            { name: 'Unit tests', passed: true },
+        ],
+        findings: [{ id: 'f1', severity: 'Blocking', title: 'x', fixed: false }],
+        changes: [],
+    },
+];
+
 describe('EmbeddedRoutes', () => {
     beforeEach(() => {
-        vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ summary: {}, services: [] })));
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => jsonResponse({ summary: {}, services: [], projects: PROJECTS_FIXTURE })),
+        );
     });
 
     afterEach(() => {
@@ -119,5 +167,14 @@ describe('EmbeddedRoutes', () => {
         expect(screen.getByRole('link', { name: 'portfolio.projects.tab' })).not.toHaveAttribute(
             'aria-current',
         );
+    });
+
+    it('shows the Overview tiles on the default tab', async () => {
+        renderAt('/');
+
+        // Overview is the default active tab and shows the summary tiles.
+        expect(await screen.findByText('portfolio.tiles.projects')).toBeInTheDocument();
+        expect(screen.getByText('portfolio.tiles.avgScore')).toBeInTheDocument();
+        expect(screen.getByTestId('overview-section')).toBeInTheDocument();
     });
 });

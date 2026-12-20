@@ -12,7 +12,14 @@
     "portfolio.approvals.tab": "Aprobaciones",
     "portfolio.overview.tab": "Resumen",
     "portfolio.projects.tab": "Proyectos",
+    "portfolio.recent.empty": "Sin actividad a\u00fan",
+    "portfolio.recent.title": "Actividad reciente",
     "portfolio.releases.tab": "Lanzamientos",
     "portfolio.section.comingSoon": "Esta secci\u00f3n se construir\u00e1 en el pr\u00f3ximo checkpoint.",
-    "portfolio.tabs.label": "Secciones del portafolio"
+    "portfolio.tabs.label": "Secciones del portafolio",
+    "portfolio.tiles.avgScore": "Puntuaci\u00f3n promedio",
+    "portfolio.tiles.blocked": "Bloqueados",
+    "portfolio.tiles.needsAttention": "Requieren atenci\u00f3n",
+    "portfolio.tiles.projects": "Proyectos",
+    "portfolio.tiles.ready": "Listos para publicar"
 }

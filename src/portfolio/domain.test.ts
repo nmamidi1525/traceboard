@@ -5,6 +5,7 @@ import {
     deriveVerdict,
     givenApprovals,
     pendingApprovals,
+        recentActivity,
     releasable,
     type Finding,
     type Gate,
@@ -190,3 +191,24 @@ describe('givenApprovals and pendingApprovals', () => {
         expect(result[0].project.id).toBe('a');
     });
 });
+
+        describe('recentActivity', () => {
+            it('returns every step across projects, newest first', () => {
+                const older = project({
+                    id: 'a',
+                    stage: 'Build',
+                    steps: [{ ...step('Passed'), id: 's1', date: '2026-12-10T09:00:00Z' }],
+                });
+                const newer = project({
+                    id: 'b',
+                    stage: 'Build',
+                    steps: [{ ...step('Passed'), id: 's2', date: '2026-12-15T09:00:00Z' }],
+                });
+                const result = recentActivity([older, newer]);
+                expect(result.map((r) => r.step.id)).toEqual(['s2', 's1']);
+            });
+
+            it('returns an empty list when no project has steps', () => {
+                expect(recentActivity([project({ id: 'a', stage: 'Build', steps: [] })])).toEqual([]);
+            });
+        });

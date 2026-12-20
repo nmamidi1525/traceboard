@@ -19,14 +19,14 @@ Done when: pnpm verify green; `/` shows the four tabs and at least one demo tab 
 Demo (30 s): open http://localhost:3100/ → the four tabs (Overview, Projects, Approvals, Releases) are visible across the top; click each tab and the content area switches; no sidebar growth.
 
 ## C2 Overview summary tiles + recent activity
-Status: Not started
+Status: Done (2026-12-20)
 Rules: R5, R7, R8, R12, R13
 
 Tasks:
-- [ ] Test: OverviewSection renders five tiles (Projects, Ready to release, Needs attention, Blocked, Average Trace score) with the correct derived numbers from a fixed query result; verdict tiles only use verdict colours.
-- [ ] Test: recent-activity list shows the latest steps across projects, newest first, with person/date; empty state when no steps.
-- [ ] Code: `src/pages/portfolio/OverviewSection.tsx` — `cardGrid` of five `AppCard` metric tiles + a recent-activity list (R7).
-- [ ] Test: `src/routes/index.test.tsx` — Overview is the default active tab and shows the tiles.
+- [x] Test: OverviewSection renders five tiles (Projects, Ready to release, Needs attention, Blocked, Average Trace score) with the correct derived numbers from a fixed query result; verdict tiles only use verdict colours.
+- [x] Test: recent-activity list shows the latest steps across projects, newest first, with person/date; empty state when no steps.
+- [x] Code: `src/pages/portfolio/OverviewSection.tsx` — `cardGrid` of five `AppCard` metric tiles + a recent-activity list (R7).
+- [x] Test: `src/routes/index.test.tsx` — Overview is the default active tab and shows the tiles.
 Files: src/pages/portfolio/OverviewSection.tsx, src/pages/portfolio/OverviewSection.test.tsx, src/routes/index.test.tsx
 Done when: pnpm verify green; Overview tab shows five tiles and a recent-activity list with fixed demo numbers.
 Demo (30 s): open http://localhost:3100/ → Overview is active; five tiles show projects/ready/needs attention/blocked/average score; the recent-activity list scrolls newest-first.

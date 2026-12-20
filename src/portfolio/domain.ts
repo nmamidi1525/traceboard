@@ -142,3 +142,19 @@ export function pendingApprovals(
             .map((step) => ({ project, step })),
     );
 }
+
+export interface RecentActivityItem {
+    project: Project;
+    step: Step;
+}
+
+/** Every step across the portfolio, newest first — drives the recent-activity list (R7). */
+export function recentActivity(projects: readonly Project[]): RecentActivityItem[] {
+    return projects
+        .flatMap((project) => project.steps.map((step) => ({ project, step })))
+        .sort((a, b) => {
+            if (a.step.date < b.step.date) return 1;
+            if (a.step.date > b.step.date) return -1;
+            return 0;
+        });
+}

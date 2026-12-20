@@ -12,7 +12,14 @@
     "portfolio.approvals.tab": "Approvals",
     "portfolio.overview.tab": "Overview",
     "portfolio.projects.tab": "Projects",
+    "portfolio.recent.empty": "No activity yet",
+    "portfolio.recent.title": "Recent activity",
     "portfolio.releases.tab": "Releases",
     "portfolio.section.comingSoon": "This section is built in the next checkpoint.",
-    "portfolio.tabs.label": "Portfolio sections"
+    "portfolio.tabs.label": "Portfolio sections",
+    "portfolio.tiles.avgScore": "Average Trace score",
+    "portfolio.tiles.blocked": "Blocked",
+    "portfolio.tiles.needsAttention": "Needs attention",
+    "portfolio.tiles.projects": "Projects",
+    "portfolio.tiles.ready": "Ready to release"
 }
