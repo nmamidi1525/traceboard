@@ -6,6 +6,7 @@ import {
     NAV_GROUP_LABEL,
     NAV_ITEMS,
     PAGES,
+    assetHref,
     childRoutePath,
     isNavItemActive,
     navHref,
@@ -173,5 +174,17 @@ describe('childRoutePath', () => {
         for (const page of PAGES) {
             expect(childRoutePath(page.route).startsWith('/')).toBe(false);
         }
+    });
+});
+
+describe('assetHref', () => {
+    it('returns the path unchanged when there is no base path', () => {
+        // VITE_BASENAME is undefined in the test environment, so the asset base
+        // is '' and the app is served from the origin root.
+        expect(assetHref('/logo.svg')).toBe('/logo.svg');
+    });
+
+    it('normalises a leading slash so concatenation never double-slashes', () => {
+        expect(assetHref('logo.svg')).toBe('/logo.svg');
     });
 });

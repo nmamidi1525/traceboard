@@ -84,7 +84,7 @@
       "steps": [
         { "id": "rd-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "J. Wallace", "commit": "aa11bb2", "date": "2026-12-11T09:00:00Z", "result": "Passed" },
         { "id": "rd-c1", "command": "/build", "agent": "Implementer", "approvedBy": "J. Wallace", "commit": "cc33dd4", "date": "2026-12-14T09:00:00Z", "result": "Passed" },
-        { "id": "rd-change", "command": "/change", "agent": "Analyst", "approvedBy": undefined, "commit": "ee55ff6", "date": "2026-12-16T09:00:00Z", "result": "Passed" }
+        { "id": "rd-change", "command": "/change", "agent": "Analyst", "approvedBy": null, "commit": "ee55ff6", "date": "2026-12-16T09:00:00Z", "result": "Passed" }
       ],
       "gates": [
         { "name": "Typecheck", "passed": true },
@@ -106,7 +106,7 @@
       "steps": [
         { "id": "am-spec", "command": "/spec", "agent": "Analyst", "approvedBy": "L. Tran", "commit": "11aa33b", "date": "2026-12-05T09:00:00Z", "result": "Passed" },
         { "id": "am-c1", "command": "/build", "agent": "Implementer", "approvedBy": "L. Tran", "commit": "44cc66d", "date": "2026-12-09T09:00:00Z", "result": "Passed" },
-        { "id": "am-change", "command": "/change", "agent": "Analyst", "approvedBy": undefined, "commit": "77ee99f", "date": "2026-12-15T09:00:00Z", "result": "Passed" }
+        { "id": "am-change", "command": "/change", "agent": "Analyst", "approvedBy": null, "commit": "77ee99f", "date": "2026-12-15T09:00:00Z", "result": "Passed" }
       ],
       "gates": [
         { "name": "Typecheck", "passed": true },

@@ -72,3 +72,17 @@ export function isNavItemActive(path: string, pathname: string, embedded: boolea
 export function childRoutePath(route: string): string {
     return route === '/' ? '' : route.replace(/^\//, '');
 }
+
+/** Router basename when hosted under a subpath (GitHub Pages). Empty = '/'. */
+const APP_BASENAME = (import.meta.env.VITE_BASENAME ?? '').replace(/\/$/, '');
+
+/**
+ * Resolves a static asset path (e.g. "/logo.svg") against the base path the app
+ * is served from. On GitHub Pages the app lives under /traceboard/, so a bare
+ * "/logo.svg" would resolve against the origin root and 404. Mirrors the router
+ * basename so assets and deep links agree.
+ */
+export function assetHref(path: string): string {
+    const normalised = path.startsWith('/') ? path : `/${path}`;
+    return APP_BASENAME === '' ? normalised : `${APP_BASENAME}${normalised}`;
+}

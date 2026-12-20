@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router';
 import { ShellLayout, mapShellNavGroupsToSidebar } from '@gradera/platform-sdk/shell';
 import '@gradera/platform-sdk/shell/styles.css';
 
-import { NAV_GROUP_LABEL, NAV_ITEMS, isNavItemActive, navHref } from '../navigation';
+import { NAV_GROUP_LABEL, NAV_ITEMS, assetHref, isNavItemActive, navHref } from '../navigation';
 import { DEFAULT_NAV_ICON, NAV_ICONS } from './navIcons';
 import { useShellApi } from '../shell-api';
 
@@ -55,7 +55,7 @@ export function AppLayout() {
             defaultSidebarOpen
             topBar={{
                 logo: {
-                    src: '/logo.svg',
+                    src: assetHref('/logo.svg'),
                     alt: 'TraceBoard',
                     renderImage: ({ src }: { src: string }) => (
                         <div className="flex items-center gap-2">
