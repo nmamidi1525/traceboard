@@ -129,4 +129,15 @@ describe('OverviewSection (R7)', () => {
 
         expect(within(section).queryAllByRole('listitem')).toHaveLength(0);
     });
+
+        it('shows the error state when the endpoint fails', async () => {
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async () => new Response('boom', { status: 500, headers: { 'content-type': 'text/plain' } })),
+            );
+            render(<OverviewSection />, { wrapper: Wrapper });
+
+            expect(await screen.findByRole('alert')).toHaveTextContent('error.title');
+            expect(screen.queryByTestId('overview-section')).not.toBeInTheDocument();
+        });
 });

@@ -90,7 +90,7 @@
         { "name": "Typecheck", "passed": true },
         { "name": "Lint", "passed": true },
         { "name": "UI gate", "passed": true },
-        { "name": "Unit tests", "passed": false }
+              { "name": "Unit tests", "passed": true }
       ],
       "findings": [],
       "changes": []

@@ -44,7 +44,7 @@ export function ReleasesSection() {
                                     href={project.deployUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="mt-2 inline-block text-sm text-primary hover:underline"
+                                                                    className="mt-2 inline-block text-sm text-brand-blue hover:underline"
                                 >
                                     {ts('portfolio.releases.deployLink')}
                                 </a>

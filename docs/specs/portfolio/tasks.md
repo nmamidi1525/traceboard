@@ -62,12 +62,12 @@ Done when: pnpm verify green; Approvals and Releases tabs show the correct demo 
 Demo (30 s): open http://localhost:3100/ → Approvals tab shows each approval step with approver and date → Releases tab lists "Payments Gateway" (ready, has a deploy link) and the deployed projects with working links.
 
 ## C5 Finish
-Status: Not started
+Status: Done (2026-12-21)
 Rules: R1–R13
 
 Tasks:
-- [ ] pnpm verify and pnpm build green.
-- [ ] Independent review; fix blocking and should-fix findings.
-- [ ] Confirm demo mode (no Auth0 domain) still renders the portfolio without login.
-- [ ] Confirm both render modes: standalone sidebar shows one "TraceBoard" entry; embedded `NavTabs`/portfolio renders inside the shell.
-- [ ] Feature page docs/features/portfolio.md.
+- [x] pnpm verify and pnpm build green.
+- [x] Independent review; fix blocking and should-fix findings.
+- [x] Confirm demo mode (no Auth0 domain) still renders the portfolio without login.
+- [x] Confirm both render modes: standalone sidebar shows one "TraceBoard" entry; embedded `NavTabs`/portfolio renders inside the shell.
+- [x] Feature page docs/features/portfolio.md.

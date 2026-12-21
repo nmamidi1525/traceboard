@@ -26,7 +26,6 @@
     "portfolio.releases.empty": "Nothing ready to release",
     "portfolio.releases.readyOnly": "Ready — not yet deployed",
     "portfolio.releases.tab": "Releases",
-    "portfolio.section.comingSoon": "This section is built in the next checkpoint.",
     "portfolio.tabs.label": "Portfolio sections",
     "portfolio.tiles.avgScore": "Average Trace score",
     "portfolio.tiles.blocked": "Blocked",
