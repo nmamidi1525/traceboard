@@ -36,8 +36,9 @@ Status: Draft
   UI kit), never as raw hex in a page (ui:verify STYLING rule).
 - R7 Overview renders five summary tiles — projects, ready, needs attention, blocked, average Trace
   score — and a recent-activity list (most recent steps across all projects, newest first).
-- R8 Projects renders a grid of project cards. Each card shows the Trace score, the stage and the
-  verdict badge. Clicking a card opens that project's trace page.
+- R8 Projects renders a grid of project cards. Each card shows the Trace score, the stage, the
+  verdict badge and a "Last updated" date (changed by C1). Clicking a card opens that project's
+  trace page.
 - R9 The trace page for a project shows the timeline of its steps in order, each with command,
   agent, approving person, commit, date and result. It is reached from the Projects card and is a
   distinct route.
@@ -49,6 +50,8 @@ Status: Draft
 - R13 Styling and layout decisions live in the UI kit and the token file only (SPA-K). No raw
   palette colour, no hardcoded hex, no inline style, and no bare layout HTML outside
   src/components/ui (enforced by `pnpm ui:verify`).
+- R14 Each project card shows a "Last updated" date — the project's most recent step date,
+  derived on the client from the same project list (added by C1).
 
 ## Messages
 
@@ -65,6 +68,7 @@ Status: Draft
 | portfolio.tiles.avgScore | Average Trace score | Overview tile label |
 | portfolio.recent.title | Recent activity | Overview list heading |
 | portfolio.projects.empty | No projects yet | Projects empty state |
+| portfolio.projects.lastUpdated | Last updated | Projects card label (added by C1) |
 | portfolio.trace.title | {name} — trace | Trace page heading |
 | portfolio.approvals.empty | No approvals to show | Approvals empty state |
 | portfolio.releases.empty | Nothing ready to release | Releases empty state |
@@ -81,7 +85,8 @@ followed by a Recent activity list (latest steps, newest first).
 
 ### Projects – tab
 A grid of project cards. Each card: project name, owner, stack, stage, verdict badge (coloured
-by R5), and the Trace score (0–100). Clicking a card navigates to the project's trace route.
+by R5), the Trace score (0–100), and a "Last updated" date (the project's most recent step date,
+added by C1). Clicking a card navigates to the project's trace route.
 
 ### Trace – route `/projects/:id`
 Timeline of the selected project's steps in order (spec → build → change → review → finish →
@@ -102,8 +107,9 @@ Fictional only, fixed ids, absolute dates in December 2026 (domain rule). One en
 
 `projects` → `public/api/projects.json` returns an array of projects in the TraceBoard entity
 shape (id, name, owner, stack, repoUrl, deployUrl, stage, steps[], gates[], findings[], changes[]).
-`score` and `verdict` are derived per project on the client (see open question Q1). 6–8 projects
-spanning all four verdict/stage combinations, e.g.:
+`score`, `verdict` and `lastUpdated` (the project's most recent step date) are derived per project
+on the client (see open question Q1; lastUpdated added by C1). 6–8 projects spanning all four
+verdict/stage combinations, e.g.:
 
 | id | name | owner | stack | stage | verdict | canvas steps |
 | --- | --- | --- | --- | --- | --- | --- |

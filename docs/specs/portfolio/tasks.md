@@ -32,8 +32,8 @@ Done when: pnpm verify green; Overview tab shows five tiles and a recent-activit
 Demo (30 s): open http://localhost:3100/ → Overview is active; five tiles show projects/ready/needs attention/blocked/average score; the recent-activity list scrolls newest-first.
 
 ## C3 Projects grid with verdict badge → trace page
-Status: Done (2026-12-20)
-Rules: R5, R8, R13
+Status: Needs rework (C1)
+Rules: R5, R8, R13, R14
 
 Tasks:
 - [x] Test: ProjectsSection renders a card per project with Trace score, stage and verdict badge; the verdict badge texts and colours match the verdict; clicking a card navigates to `/projects/:id`.
@@ -43,7 +43,13 @@ Tasks:
 - [x] Code: `src/components/ui/VerdictBadge.tsx` (+ barrel export) and/or a verdict tone in `badgeVariants` — green/amber/red only for verdicts (R5, Q6).
 - [x] Code: register `TracePage` in `bespokePages.ts`; add the `trace` page (route `/projects/:id`, `showInNav: false`) to `src/app.manifest.json`.
 - [x] Test: `src/routes/index.test.tsx` — `/projects/:id` renders the trace page in both route tables; it has no sidebar entry.
-Files: src/pages/portfolio/ProjectsSection.tsx, src/pages/portfolio/TracePage.tsx, src/components/ui/VerdictBadge.tsx, src/components/ui/index.ts, src/pages/portfolio/ProjectsSection.test.tsx, src/pages/portfolio/TracePage.test.tsx, src/manifest/bespokePages.ts, src/app.manifest.json, src/routes/index.test.tsx
+
+Rework for C1 (Last updated on project cards):
+- [ ] Test: ProjectsSection renders a "Last updated" date on each card equal to the project's most recent step date (R14); missing/empty steps shows an em dash.
+- [ ] Code: `src/portfolio/domain.ts` — `lastUpdated(project)` returns the most recent step date (or undefined for no steps).
+- [ ] Code: `src/pages/portfolio/ProjectsSection.tsx` — render the derived "Last updated" date on each card (R14).
+- [ ] i18n: add `portfolio.projects.lastUpdated` to both `en` and `es` catalogs.
+Files: src/pages/portfolio/ProjectsSection.tsx, src/pages/portfolio/ProjectsSection.test.tsx, src/portfolio/domain.ts, src/portfolio/domain.test.ts, public/locales/{en,es}/traceboard.json
 Done when: pnpm verify green; Projects tab lists every project with score/stage/verdict; clicking a card opens its trace timeline and Back returns.
 Demo (30 s): open http://localhost:3100/ → Projects tab → a grid of cards each with score, stage and a coloured verdict badge → click "Payments Gateway" → its trace timeline shows spec → build → review → finish → deploy → click Back.
 

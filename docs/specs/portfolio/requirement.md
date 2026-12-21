@@ -28,3 +28,12 @@ Three previous rows pin the domain and are treated as standing constraints
 - **Approvals**: every step waiting for or given a person's approval, with who and when.
 - **Releases**: projects that are Ready to release or Deployed, with their deploy link.
 - Rounded cards, soft shadows, clear spacing; works in light and dark mode and on mobile.
+
+## Changes
+
+### C1 (2026-12-21) — Last updated on project cards
+
+Add a "Last updated" date to each project card on the Projects tab, so a manager
+can see at a glance how recently a project was worked on. The date is the
+project's most recent step date, derived on the client from the same project
+list (rule R2); no new entity field is needed.

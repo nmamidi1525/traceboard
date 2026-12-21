@@ -53,13 +53,15 @@ no new UI-kit dependency is needed beyond what exists.
 - `averageScore(projects): number` — mean of non-empty scores for the Overview tile.
 - `pendingApprovals(projects)` and `givenApprovals(project)` — for the Approvals section.
 - `releasable(projects)` — projects whose verdict is Ready to release or whose stage is Deployed.
+- `lastUpdated(project)` — the project's most recent step date, for the "Last updated" on each
+  project card (added by C1).
 
 ## Components (all read from `src/components/ui` barrel only)
 
 - `PortfolioPage` — `NavTabs` (Overview, Projects, Approvals, Releases) + active section state.
 - `OverviewSection` — `cardGrid` of 5 `AppCard` metric tiles + a recent-activity `DataTable`/list.
-- `ProjectsSection` — `cardGrid` of project `AppCard`s with the verdict badge; whole card clickable
-  (navigate to the trace route).
+- `ProjectsSection` — `cardGrid` of project `AppCard`s with the verdict badge and a "Last updated"
+  date; whole card clickable (navigate to the trace route).
 - `TracePage` — back link + a timeline list (steps in order with command, agent, approver, commit,
   date, result).
 - `ApprovalsSection` — `DataTable` of steps with approval person + when.
