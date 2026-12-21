@@ -48,15 +48,15 @@ Done when: pnpm verify green; Projects tab lists every project with score/stage/
 Demo (30 s): open http://localhost:3100/ → Projects tab → a grid of cards each with score, stage and a coloured verdict badge → click "Payments Gateway" → its trace timeline shows spec → build → review → finish → deploy → click Back.
 
 ## C4 Approvals + Releases sections
-Status: Not started
+Status: Done (2026-12-21)
 Rules: R10, R11, R13
 
 Tasks:
-- [ ] Test: ApprovalsSection renders every step waiting for or given an approval with the person and when; empty state when none.
-- [ ] Test: ReleasesSection renders only projects that are Ready to release or Deployed, each with its deploy link; empty state when none.
-- [ ] Code: `src/pages/portfolio/ApprovalsSection.tsx` — `DataTable` (or list) of approval steps with approver + date (R10).
-- [ ] Code: `src/pages/portfolio/ReleasesSection.tsx` — list of ready/deployed projects with a deploy link from `deployUrl` (R11).
-- [ ] Test: `src/routes/index.test.tsx` — Approvals and Releases tabs render their sections as active tabs.
+- [x] Test: ApprovalsSection renders every step waiting for or given an approval with the person and when; empty state when none.
+- [x] Test: ReleasesSection renders only projects that are Ready to release or Deployed, each with its deploy link; empty state when none.
+- [x] Code: `src/pages/portfolio/ApprovalsSection.tsx` — `DataTable` (or list) of approval steps with approver + date (R10).
+- [x] Code: `src/pages/portfolio/ReleasesSection.tsx` — list of ready/deployed projects with a deploy link from `deployUrl` (R11).
+- [x] Test: `src/routes/index.test.tsx` — Approvals and Releases tabs render their sections as active tabs.
 Files: src/pages/portfolio/ApprovalsSection.tsx, src/pages/portfolio/ReleasesSection.tsx, src/pages/portfolio/ApprovalsSection.test.tsx, src/pages/portfolio/ReleasesSection.test.tsx, src/routes/index.test.tsx
 Done when: pnpm verify green; Approvals and Releases tabs show the correct demo data with who/when and deploy links.
 Demo (30 s): open http://localhost:3100/ → Approvals tab shows each approval step with approver and date → Releases tab lists "Payments Gateway" (ready, has a deploy link) and the deployed projects with working links.

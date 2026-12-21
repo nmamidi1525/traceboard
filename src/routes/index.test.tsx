@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -189,5 +190,27 @@ describe('EmbeddedRoutes', () => {
 
         // The trace page is not a nav item (showInNav: false).
         expect(NAV_ITEMS.map((item) => item.id)).not.toContain('trace');
+    });
+
+    it('shows the Approvals section on its tab', async () => {
+        const user = userEvent.setup();
+        renderAt('/');
+
+        await user.click(
+            await screen.findByRole('link', { name: 'portfolio.approvals.tab' }),
+        );
+
+        expect(await screen.findByTestId('approvals-section')).toBeInTheDocument();
+    });
+
+    it('shows the Releases section on its tab', async () => {
+        const user = userEvent.setup();
+        renderAt('/');
+
+        await user.click(
+            await screen.findByRole('link', { name: 'portfolio.releases.tab' }),
+        );
+
+        expect(await screen.findByTestId('releases-section')).toBeInTheDocument();
     });
 });
