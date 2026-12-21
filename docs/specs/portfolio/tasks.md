@@ -32,17 +32,17 @@ Done when: pnpm verify green; Overview tab shows five tiles and a recent-activit
 Demo (30 s): open http://localhost:3100/ → Overview is active; five tiles show projects/ready/needs attention/blocked/average score; the recent-activity list scrolls newest-first.
 
 ## C3 Projects grid with verdict badge → trace page
-Status: Not started
+Status: Done (2026-12-20)
 Rules: R5, R8, R13
 
 Tasks:
-- [ ] Test: ProjectsSection renders a card per project with Trace score, stage and verdict badge; the verdict badge texts and colours match the verdict; clicking a card navigates to `/projects/:id`.
-- [ ] Test: TracePage reads the `:id`, fetches that project, and renders its steps in order with command, agent, approving person, commit, date, result; a back link returns to the projects tab; unknown id shows the empty state.
-- [ ] Code: `src/pages/portfolio/ProjectsSection.tsx` — `cardGrid` of project `AppCard`s with score, stage and `VerdictBadge`; whole card navigates (via an action `href` or onCard click) (R8).
-- [ ] Code: `src/pages/portfolio/TracePage.tsx` — timeline of steps, semantic ordered list, per R9.
-- [ ] Code: `src/components/ui/VerdictBadge.tsx` (+ barrel export) and/or a verdict tone in `badgeVariants` — green/amber/red only for verdicts (R5, Q6).
-- [ ] Code: register `TracePage` in `bespokePages.ts`; add the `trace` page (route `/projects/:id`, `showInNav: false`) to `src/app.manifest.json`.
-- [ ] Test: `src/routes/index.test.tsx` — `/projects/:id` renders the trace page in both route tables; it has no sidebar entry.
+- [x] Test: ProjectsSection renders a card per project with Trace score, stage and verdict badge; the verdict badge texts and colours match the verdict; clicking a card navigates to `/projects/:id`.
+- [x] Test: TracePage reads the `:id`, fetches that project, and renders its steps in order with command, agent, approving person, commit, date, result; a back link returns to the projects tab; unknown id shows the empty state.
+- [x] Code: `src/pages/portfolio/ProjectsSection.tsx` — `cardGrid` of project `AppCard`s with score, stage and `VerdictBadge`; whole card navigates (via an action `href` or onCard click) (R8).
+- [x] Code: `src/pages/portfolio/TracePage.tsx` — timeline of steps, semantic ordered list, per R9.
+- [x] Code: `src/components/ui/VerdictBadge.tsx` (+ barrel export) and/or a verdict tone in `badgeVariants` — green/amber/red only for verdicts (R5, Q6).
+- [x] Code: register `TracePage` in `bespokePages.ts`; add the `trace` page (route `/projects/:id`, `showInNav: false`) to `src/app.manifest.json`.
+- [x] Test: `src/routes/index.test.tsx` — `/projects/:id` renders the trace page in both route tables; it has no sidebar entry.
 Files: src/pages/portfolio/ProjectsSection.tsx, src/pages/portfolio/TracePage.tsx, src/components/ui/VerdictBadge.tsx, src/components/ui/index.ts, src/pages/portfolio/ProjectsSection.test.tsx, src/pages/portfolio/TracePage.test.tsx, src/manifest/bespokePages.ts, src/app.manifest.json, src/routes/index.test.tsx
 Done when: pnpm verify green; Projects tab lists every project with score/stage/verdict; clicking a card opens its trace timeline and Back returns.
 Demo (30 s): open http://localhost:3100/ → Projects tab → a grid of cards each with score, stage and a coloured verdict badge → click "Payments Gateway" → its trace timeline shows spec → build → review → finish → deploy → click Back.

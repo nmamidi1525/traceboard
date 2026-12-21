@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { PortfolioPage } from '../pages/portfolio/PortfolioPage';
+import { TracePage } from '../pages/portfolio/TracePage';
 import { SettingsPage } from '../pages/SettingsPage';
 
 /**
@@ -15,5 +16,6 @@ import { SettingsPage } from '../pages/SettingsPage';
  */
 export const BESPOKE_PAGES: Record<string, ComponentType> = {
     PortfolioPage,
+    TracePage,
     SettingsPage,
 };

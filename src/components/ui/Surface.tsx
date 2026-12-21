@@ -8,6 +8,11 @@ export interface SurfaceProps {
     tone?: 'flat' | 'raised';
     /** Interactive surfaces get hover and focus affordances. */
     interactive?: boolean;
+    /** Fires on click. When set, the surface becomes keyboard-activatable. */
+    onClick?: () => void;
+    role?: string;
+    tabIndex?: number;
+    onKeyDown?: React.KeyboardEventHandler;
     className?: string;
 }
 
@@ -41,7 +46,21 @@ export function Surface({
     children,
     tone = 'flat',
     interactive = false,
+    onClick,
+    role,
+    tabIndex,
+    onKeyDown,
     className,
 }: Readonly<SurfaceProps>) {
-    return <div className={cn(surfaceVariants({ tone, interactive }), className)}>{children}</div>;
+    return (
+        <div
+            className={cn(surfaceVariants({ tone, interactive }), className)}
+            onClick={onClick}
+            role={role}
+            tabIndex={tabIndex}
+            onKeyDown={onKeyDown}
+        >
+            {children}
+        </div>
+    );
 }

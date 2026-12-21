@@ -38,8 +38,8 @@
         },
         "route": {
           "type": "string",
-          "pattern": "^/[a-z0-9/-]*$",
-          "description": "App-relative path. '/' is the index page."
+          "pattern": "^/[a-z0-9/:*/-]*$",
+          "description": "App-relative path. '/' is the index page. May include React Router param (:id) or wildcard (*) segments."
         },
         "title": {
           "type": "string",

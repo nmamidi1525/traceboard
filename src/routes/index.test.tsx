@@ -10,7 +10,7 @@ vi.mock('@gradera/platform-sdk/i18n', () => ({
 }));
 
 import { EmbeddedRoutes } from './index';
-import { PAGES } from '../navigation';
+import { NAV_ITEMS, PAGES } from '../navigation';
 
 function jsonResponse(body: unknown) {
     return new Response(JSON.stringify(body), {
@@ -45,7 +45,11 @@ function renderAt(path: string) {
 }
 
 /** Every page renders `page-<id>` except the ejected ones, which own their markup. */
-const TESTID_BY_PAGE_ID: Record<string, string> = { home: 'portfolio-page', settings: 'settings-page' };
+const TESTID_BY_PAGE_ID: Record<string, string> = {
+    home: 'portfolio-page',
+    settings: 'settings-page',
+    trace: 'trace-page',
+};
 
 function testIdFor(id: string): string {
     return TESTID_BY_PAGE_ID[id] ?? `page-${id}`;
@@ -176,5 +180,14 @@ describe('EmbeddedRoutes', () => {
         expect(await screen.findByText('portfolio.tiles.projects')).toBeInTheDocument();
         expect(screen.getByText('portfolio.tiles.avgScore')).toBeInTheDocument();
         expect(screen.getByTestId('overview-section')).toBeInTheDocument();
+    });
+
+    it('renders the trace page at /projects/:id without a sidebar entry', async () => {
+        renderAt('/projects/payments-gateway');
+
+        expect(await screen.findByTestId('trace-page')).toBeInTheDocument();
+
+        // The trace page is not a nav item (showInNav: false).
+        expect(NAV_ITEMS.map((item) => item.id)).not.toContain('trace');
     });
 });

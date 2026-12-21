@@ -10,6 +10,14 @@
       "component": "PortfolioPage"
     },
     {
+      "id": "trace",
+      "route": "/projects/:id",
+      "title": "Trace",
+      "iconName": "Layers",
+      "showInNav": false,
+      "component": "TracePage"
+    },
+    {
       "id": "settings",
       "route": "/settings",
       "title": "Settings",

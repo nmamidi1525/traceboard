@@ -36,3 +36,4 @@ export { NavTabs, navTabVariants, type NavTabsProps, type NavTabItem } from './N
 export { PageHeader, type PageHeaderProps, type PageHeaderAction } from './PageHeader';
 export { Surface, surfaceVariants, type SurfaceProps } from './Surface';
 export { SummaryTile, type SummaryTileProps, type SummaryTileTone } from './SummaryTile';
+export { VerdictBadge, type VerdictBadgeProps, type VerdictBadgeTone } from './VerdictBadge';

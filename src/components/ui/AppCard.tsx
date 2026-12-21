@@ -28,6 +28,8 @@ export interface AppCardProps {
     trend?: 'up' | 'down' | 'flat';
     /** Footer buttons. The manifest requires at least one. */
     actions?: readonly CardAction[];
+    /** Fires when the whole card is clicked (e.g. navigate to a detail route). */
+    onClick?: () => void;
     /** Arbitrary body content — used by bespoke pages, not by the agent. */
     children?: React.ReactNode;
     className?: string;
@@ -72,11 +74,30 @@ export function AppCard({
     delta,
     trend = 'flat',
     actions,
+    onClick,
     children,
     className,
 }: Readonly<AppCardProps>) {
+    const clickable = onClick !== undefined;
     return (
-        <Surface tone="raised" interactive className={cn('flex h-full flex-col p-4', className)}>
+        <Surface
+            tone="raised"
+            interactive
+            className={cn('flex h-full flex-col p-4', clickable && 'cursor-pointer', className)}
+            onClick={onClick}
+            role={clickable ? 'button' : undefined}
+            tabIndex={clickable ? 0 : undefined}
+            onKeyDown={
+                clickable
+                    ? (event: React.KeyboardEvent) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              onClick();
+                          }
+                      }
+                    : undefined
+            }
+        >
             <div className="flex items-start gap-2.5">
                 {iconName && (
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
